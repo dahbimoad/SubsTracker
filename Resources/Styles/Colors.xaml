@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:SubsTracker.Converters"
+    xmlns:behaviors="clr-namespace:SubsTracker.Behaviors">
+
+    <!-- Colors from PRD Design System -->
+    <Color x:Key="Primary">#6366F1</Color>
+    <Color x:Key="PrimaryDark">#4F46E5</Color>
+    <Color x:Key="Success">#10B981</Color>
+    <Color x:Key="Warning">#F59E0B</Color>
+    <Color x:Key="Danger">#EF4444</Color>
+    
+    <!-- Background Colors -->
+    <Color x:Key="BackgroundColor">#F9FAFB</Color>
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+    
+    <!-- Text Colors -->
+    <Color x:Key="TextPrimary">#111827</Color>
+    <Color x:Key="TextSecondary">#6B7280</Color>
+    <Color x:Key="TextOnPrimary">#FFFFFF</Color>
+    
+    <!-- Border Colors -->
+    <Color x:Key="BorderColor">#E5E7EB</Color>
+
+    <!-- Converters -->
+    <converters:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+    <converters:FirstCharConverter x:Key="FirstCharConverter" />
+    <converters:TrialLabelConverter x:Key="TrialLabelConverter" />
+    <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+
+</ResourceDictionary>

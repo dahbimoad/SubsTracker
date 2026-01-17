@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bell Icon for Subscription Tracker -->
+  <g transform="translate(128, 100)">
+    <!-- Bell body -->
+    <path d="M100 0C65 0 36 29 36 64v60c0 20-14 36-36 44v12h200v-12c-22-8-36-24-36-44V64c0-35-29-64-64-64z" fill="white"/>
+    <!-- Bell clapper -->
+    <circle cx="100" cy="200" r="24" fill="white"/>
+    <!-- Notification badge -->
+    <circle cx="160" cy="40" r="30" fill="#EF4444"/>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SubsTracker.ViewModels"
+             x:Class="SubsTracker.Views.AddEditSubscriptionPage"
+             x:DataType="viewmodels:AddEditSubscriptionViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Service Name -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Service Name *" Style="{StaticResource FieldLabel}" />
+                <Entry Text="{Binding Name}" 
+                       Placeholder="e.g., Netflix, Spotify"
+                       Style="{StaticResource FormEntry}" />
+            </VerticalStackLayout>
+
+            <!-- Price and Currency -->
+            <Grid ColumnDefinitions="2*,*" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                    <Label Text="Price *" Style="{StaticResource FieldLabel}" />
+                    <Entry Text="{Binding PriceText}" 
+                           Placeholder="0.00"
+                           Keyboard="Numeric"
+                           Style="{StaticResource FormEntry}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Currency" Style="{StaticResource FieldLabel}" />
+                    <Picker ItemsSource="{Binding Currencies}"
+                            SelectedItem="{Binding Currency}"
+                            Style="{StaticResource FormPicker}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Billing Cycle -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Billing Cycle *" Style="{StaticResource FieldLabel}" />
+                <Picker ItemsSource="{Binding BillingCycles}"
+                        SelectedIndex="{Binding SelectedCycleIndex}"
+                        Style="{StaticResource FormPicker}" />
+            </VerticalStackLayout>
+
+            <!-- Start Date -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Start Date *" Style="{StaticResource FieldLabel}" />
+                <DatePicker Date="{Binding StartDate}"
+                            MinimumDate="{Binding MinDate}"
+                            MaximumDate="{Binding MaxDate}"
+                            Format="MMMM dd, yyyy"
+                            Style="{StaticResource FormDatePicker}" />
+            </VerticalStackLayout>
+
+            <!-- Free Trial Toggle -->
+            <Border Style="{StaticResource CardStyle}" Padding="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="This is a free trial" 
+                               Style="{StaticResource CardTitle}" />
+                        <Label Text="Track trial end date to avoid unwanted charges"
+                               Style="{StaticResource Caption}"
+                               TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                    <Switch Grid.Column="1" 
+                            IsToggled="{Binding IsFreeTrial}"
+                            OnColor="{StaticResource Primary}"
+                            VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Trial Duration (visible only when IsFreeTrial) -->
+            <VerticalStackLayout Spacing="4" IsVisible="{Binding IsFreeTrial}">
+                <Label Text="Trial Duration (days)" Style="{StaticResource FieldLabel}" />
+                <Entry Text="{Binding TrialDurationText}" 
+                       Placeholder="7"
+                       Keyboard="Numeric"
+                       Style="{StaticResource FormEntry}" />
+            </VerticalStackLayout>
+
+            <!-- Notification Settings -->
+            <Border Style="{StaticResource CardStyle}" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Enable Reminders" 
+                                   Style="{StaticResource CardTitle}" />
+                            <Label Text="Get notified before renewal"
+                                   Style="{StaticResource Caption}"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" 
+                                IsToggled="{Binding NotifyEnabled}"
+                                OnColor="{StaticResource Primary}"
+                                VerticalOptions="Center" />
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="4" IsVisible="{Binding NotifyEnabled}">
+                        <Label Text="Remind me" Style="{StaticResource FieldLabel}" />
+                        <Picker ItemsSource="{Binding ReminderOptions}"
+                                SelectedIndex="{Binding SelectedReminderIndex}"
+                                Style="{StaticResource FormPicker}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Notes (Optional) -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Notes (optional)" Style="{StaticResource FieldLabel}" />
+                <Editor Text="{Binding Notes}" 
+                        Placeholder="Add any notes about this subscription..."
+                        HeightRequest="100"
+                        Style="{StaticResource FormEditor}" />
+            </VerticalStackLayout>
+
+            <!-- Action Buttons -->
+            <VerticalStackLayout Spacing="12" Margin="0,16,0,0">
+                <Button Text="Save"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding SaveCommand}" />
+
+                <Button Text="Cancel"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding CancelCommand}" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

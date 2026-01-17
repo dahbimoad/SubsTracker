@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SubsTracker.ViewModels"
+             xmlns:behaviors="clr-namespace:SubsTracker.Behaviors"
+             x:Class="SubsTracker.Views.SubscriptionDetailPage"
+             x:DataType="viewmodels:SubscriptionDetailViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*,Auto" Padding="0,0,16,0">
+            <Label Grid.Column="0" 
+                   Text="{Binding Title}" 
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="1" 
+                    Text="Edit"
+                    FontSize="14"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    Command="{Binding EditCommand}" />
+        </Grid>
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Header Card -->
+            <Border Style="{StaticResource CardStyle}" Padding="24">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    
+                    <!-- Service Icon/Initial -->
+                    <Border BackgroundColor="{StaticResource Primary}"
+                            StrokeThickness="0"
+                            WidthRequest="80"
+                            HeightRequest="80"
+                            StrokeShape="RoundRectangle 40"
+                            HorizontalOptions="Center">
+                        <Label Text="{Binding Subscription.Name, Converter={StaticResource FirstCharConverter}}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+
+                    <!-- Service Name -->
+                    <Label Text="{Binding Subscription.Name}"
+                           Style="{StaticResource Headline}"
+                           HorizontalOptions="Center" />
+
+                    <!-- Trial Badge -->
+                    <Border IsVisible="{Binding Subscription.IsFreeTrial}"
+                            BackgroundColor="{StaticResource Warning}"
+                            StrokeThickness="0"
+                            Padding="12,6"
+                            StrokeShape="RoundRectangle 4"
+                            HorizontalOptions="Center">
+                        <Label Text="FREE TRIAL" 
+                               FontSize="12" 
+                               FontAttributes="Bold"
+                               TextColor="White" />
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Price Card -->
+            <Border Style="{StaticResource CardStyle}" Padding="16">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Label Grid.Column="0" 
+                           Text="💰" 
+                           FontSize="24"
+                           VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Margin="12,0">
+                        <Label Text="Price" 
+                               Style="{StaticResource Caption}"
+                               TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding Subscription.FullPriceDisplay}"
+                               Style="{StaticResource CardTitle}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Next Billing Card -->
+            <Border Style="{StaticResource CardStyle}" Padding="16">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Label Grid.Column="0" 
+                           Text="📅" 
+                           FontSize="24"
+                           VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Margin="12,0">
+                        <Label Text="{Binding Subscription.IsFreeTrial, Converter={StaticResource TrialLabelConverter}}" 
+                               Style="{StaticResource Caption}"
+                               TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding Subscription.RelevantDate, StringFormat='{0:MMMM dd, yyyy}'}"
+                               Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding Subscription.StatusText}"
+                               Style="{StaticResource Caption}"
+                               TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                    
+                    <!-- Days Badge -->
+                    <Border Grid.Column="2"
+                            BackgroundColor="{StaticResource Primary}"
+                            StrokeThickness="0"
+                            Padding="16,12"
+                            StrokeShape="RoundRectangle 8">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="{Binding Subscription.DaysUntilRenewal}" 
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center" />
+                            <Label Text="days" 
+                                   FontSize="12"
+                                   TextColor="White"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Reminder Card -->
+            <Border Style="{StaticResource CardStyle}" Padding="16">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Label Grid.Column="0" 
+                           Text="🔔" 
+                           FontSize="24"
+                           VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Margin="12,0">
+                        <Label Text="Reminders" 
+                               Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding Subscription.ReminderDaysBefore, StringFormat='{0} days before'}"
+                               Style="{StaticResource Caption}"
+                               TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                    <Switch Grid.Column="2" 
+                            IsToggled="{Binding NotifyEnabled}"
+                            OnColor="{StaticResource Primary}"
+                            VerticalOptions="Center">
+                        <Switch.Behaviors>
+                            <behaviors:EventToCommandBehavior EventName="Toggled" 
+                                                    Command="{Binding ToggleNotificationCommand}" />
+                        </Switch.Behaviors>
+                    </Switch>
+                </Grid>
+            </Border>
+
+            <!-- Notes Card (if available) -->
+            <Border Style="{StaticResource CardStyle}" 
+                    Padding="16"
+                    IsVisible="{Binding Subscription.Notes, Converter={StaticResource StringNotEmptyConverter}}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="📝 Notes" 
+                           Style="{StaticResource CardTitle}" />
+                    <Label Text="{Binding Subscription.Notes}"
+                           Style="{StaticResource Body}"
+                           TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Delete Button -->
+            <Button Text="Delete Subscription"
+                    Style="{StaticResource DangerButton}"
+                    Command="{Binding DeleteCommand}"
+                    Margin="0,16,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

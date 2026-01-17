@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SubsTracker.ViewModels"
+             xmlns:models="clr-namespace:SubsTracker.Models"
+             x:Class="SubsTracker.Views.SubscriptionListPage"
+             x:DataType="viewmodels:SubscriptionListViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16">
+        
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="4" Padding="0,0,0,16">
+            <Label Text="Your Subscriptions" 
+                   Style="{StaticResource Headline}" />
+            <Label Text="Track all your subscriptions and trials"
+                   Style="{StaticResource Caption}"
+                   TextColor="{StaticResource TextSecondary}" />
+        </VerticalStackLayout>
+
+        <!-- Empty State -->
+        <VerticalStackLayout Grid.Row="1" 
+                             IsVisible="{Binding IsEmpty}"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="16">
+            <Label Text="📱" 
+                   FontSize="64" 
+                   HorizontalOptions="Center" />
+            <Label Text="No subscriptions yet" 
+                   Style="{StaticResource SubHeadline}"
+                   HorizontalOptions="Center" />
+            <Label Text="Tap the button below to add your first subscription"
+                   Style="{StaticResource Caption}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource TextSecondary}" />
+        </VerticalStackLayout>
+
+        <!-- Subscription List -->
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding LoadSubscriptionsCommand}"
+                     IsVisible="{Binding IsEmpty, Converter={StaticResource InvertedBoolConverter}}">
+            <CollectionView ItemsSource="{Binding Subscriptions}"
+                            SelectionMode="Single"
+                            SelectionChangedCommand="{Binding ViewSubscriptionCommand}"
+                            SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Subscription">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                               BackgroundColor="{StaticResource Danger}"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SubscriptionListViewModel}}, Path=DeleteSubscriptionCommand}"
+                                               CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" Padding="16">
+                                    
+                                    <!-- Name and Trial Badge -->
+                                    <HorizontalStackLayout Grid.Column="0" Grid.Row="0" Spacing="8">
+                                        <Label Text="{Binding Name}" 
+                                               Style="{StaticResource CardTitle}" />
+                                        <Border IsVisible="{Binding IsFreeTrial}"
+                                                BackgroundColor="{StaticResource Warning}"
+                                                StrokeThickness="0"
+                                                Padding="8,4"
+                                                StrokeShape="RoundRectangle 4">
+                                            <Label Text="FREE TRIAL" 
+                                                   FontSize="10" 
+                                                   FontAttributes="Bold"
+                                                   TextColor="White" />
+                                        </Border>
+                                    </HorizontalStackLayout>
+
+                                    <!-- Days Remaining Badge -->
+                                    <Border Grid.Column="1" Grid.Row="0" Grid.RowSpan="2"
+                                            BackgroundColor="{StaticResource Primary}"
+                                            StrokeThickness="0"
+                                            Padding="12,8"
+                                            StrokeShape="RoundRectangle 8"
+                                            VerticalOptions="Center">
+                                        <VerticalStackLayout HorizontalOptions="Center">
+                                            <Label Text="{Binding DaysUntilRenewal}" 
+                                                   FontSize="20"
+                                                   FontAttributes="Bold"
+                                                   TextColor="White"
+                                                   HorizontalOptions="Center" />
+                                            <Label Text="days" 
+                                                   FontSize="11"
+                                                   TextColor="White"
+                                                   HorizontalOptions="Center" />
+                                        </VerticalStackLayout>
+                                    </Border>
+
+                                    <!-- Price -->
+                                    <Label Grid.Column="0" Grid.Row="1" 
+                                           Text="{Binding FullPriceDisplay}"
+                                           Style="{StaticResource CardSubtitle}"
+                                           Margin="0,4,0,0" />
+
+                                    <!-- Status -->
+                                    <Label Grid.Column="0" Grid.Row="2" 
+                                           Text="{Binding StatusText}"
+                                           Style="{StaticResource Caption}"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           Margin="0,4,0,0" />
+                                </Grid>
+                            </Border>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Add Button -->
+        <Button Grid.Row="2" 
+                Text="+ Add Subscription"
+                Style="{StaticResource PrimaryButton}"
+                Command="{Binding AddSubscriptionCommand}"
+                Margin="0,16,0,0" />
+
+    </Grid>
+
+</ContentPage>
